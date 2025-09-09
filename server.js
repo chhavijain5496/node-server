@@ -1,7 +1,7 @@
 import express from 'express';
 const app = express();
 
-// ✅ Simple hello route
+// ✅ Hello route (both /hello and /hello.html)
 app.get(['/hello', '/hello.html'], (req, res) => {
   res.send(`
     <div class="section">
@@ -10,7 +10,7 @@ app.get(['/hello', '/hello.html'], (req, res) => {
   `);
 });
 
-// ✅ Dynamic product route
+// ✅ Dynamic product route (both /product/:id and /product/:id.html)
 app.get(['/product/:id', '/product/:id.html'], (req, res) => {
   const { id } = req.params;
   const product = { id, name: "Product " + id, price: "$99" };
@@ -25,8 +25,8 @@ app.get(['/product/:id', '/product/:id.html'], (req, res) => {
   `);
 });
 
-// Fallback
+// Fallback for unknown routes
 app.use((req, res) => res.status(404).send("Not Found"));
 
-// Run on 4000 (to avoid conflict with EDS 3000)
+// Run on 4000
 app.listen(4000, () => console.log("BYOM running at http://localhost:4000"));
